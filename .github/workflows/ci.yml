@@ -53,7 +53,7 @@ jobs:
           curl --fail http://localhost:8091/ -o /tmp/dashboard.html
           grep -q 'Connect your first calendar' /tmp/dashboard.html
           curl --fail --silent --output /dev/null http://localhost:8091/static/vendor/tabler/tabler.min.css
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@v4
         if: github.event_name == 'push' && (github.ref_name == github.event.repository.default_branch || startsWith(github.ref, 'refs/tags/v'))
         with:
           registry: ghcr.io
